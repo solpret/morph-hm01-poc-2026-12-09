@@ -1,0 +1,73 @@
+# H-M-01 Replay-Exhaustion PoC — GitHub Actions venue.
+#
+# Venue rationale (see skill github_actions_poc_fallback): heavy PoCs never run
+# on the VM; Codespace is at 100% quota until the 1 Jan 2027 reset (recorded in
+# the H-M-21 workflow header, 7-8 Dec 2026). This workflow runs a Foundry fork
+# test against the REAL deployed Morph L1 contracts on Ethereum mainnet, on a
+# GitHub-hosted runner, fork-only. No live probing, no funds, no submit, no
+# contact with Morph/BugRap. All state changes happen on the fork copy.
+#
+# Triggered manually only (workflow_dispatch). Run twice for gate G1:
+#   run1    — first clean run
+#   run2-g1 — repeat from scratch; must give the same verdict
+#
+# Pins: morph-l2/morph @ b65aae416f30423a6cbc12290d52aaf1acc0063d (mechanism
+# verified at this HEAD); fork block = latest-32 at run time (free public RPC
+# is not an archive node); RPC picked from a public list, first that answers.
+name: H-M-01 Replay-Exhaustion PoC
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_label:
+        description: "Run label (run1, run2-g1, ...)"
+        required: true
+        default: "run1"
+
+run-name: H-M-01 PoC ${{ inputs.run_label }}
+
+jobs:
+  poc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      POC_RUN_LABEL: ${{ inputs.run_label }}
+    steps:
+      - name: Checkout PoC repo
+        uses: actions/checkout@v4
+
+      - name: Set up Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+
+      - name: Pick RPC + fork block (latest-32)
+        run: |
+          set -euo pipefail
+          picked=""
+          for url in https://ethereum.publicnode.com https://eth.llamarpc.com https://cloudflare-eth.com; do
+            if cast block-number --rpc-url "$url" >/dev/null 2>&1; then picked="$url"; break; fi
+            echo "RPC $url did not answer, trying next"
+          done
+          test -n "$picked" || { echo "FATAL: no RPC answered"; exit 1; }
+          latest="$(cast block-number --rpc-url "$picked")"
+          echo "ETH_RPC_URL=$picked" >> "$GITHUB_ENV"
+          echo "FORK_BLOCK=$((latest - 32))" >> "$GITHUB_ENV"
+          echo "RPC=$picked latest=$latest fork_block=$((latest - 32))"
+
+      - name: Install forge-std
+        run: forge install foundry-rs/forge-std --no-commit
+
+      - name: Run fork PoC
+        run: |
+          set -o pipefail
+          forge test --match-contract HM01ReplayExhaustionTest -vvv 2>&1 | tee poc-run.log
+
+      - name: Show verdict lines
+        run: grep -E "VERDICT|totalAttackerCostWei|totalReplayGas|replayFeeWei|forkBlock|basefeeWei" poc-run.log || true
+
+      - name: Upload run log
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hm01-poc-${{ inputs.run_label }}
+          path: poc-run.log
+          retention-days: 30
