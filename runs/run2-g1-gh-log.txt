@@ -1,0 +1,296 @@
+poc	Set up job	﻿2026-12-09T02:53:00.9929296Z Current runner version: '2.338.2'
+poc	Set up job	2026-12-09T02:53:00.9953979Z ##[group]Runner Image Provisioner
+poc	Set up job	2026-12-09T02:53:00.9954739Z Hosted Compute Agent
+poc	Set up job	2026-12-09T02:53:00.9955313Z Version: 20261111.635
+poc	Set up job	2026-12-09T02:53:00.9955852Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+poc	Set up job	2026-12-09T02:53:00.9956443Z Build Date: 2026-11-11T01:49:01Z
+poc	Set up job	2026-12-09T02:53:00.9957062Z Worker ID: {5ab41cc0-e239-4d3f-9e42-dee6810dfc99}
+poc	Set up job	2026-12-09T02:53:00.9957642Z Region: westus2
+poc	Set up job	2026-12-09T02:53:00.9958133Z Cloud: Azure
+poc	Set up job	2026-12-09T02:53:00.9958629Z ##[endgroup]
+poc	Set up job	2026-12-09T02:53:00.9959767Z ##[group]Operating System
+poc	Set up job	2026-12-09T02:53:00.9960374Z Ubuntu
+poc	Set up job	2026-12-09T02:53:00.9960811Z 26.04.1
+poc	Set up job	2026-12-09T02:53:00.9961250Z LTS
+poc	Set up job	2026-12-09T02:53:00.9961990Z ##[endgroup]
+poc	Set up job	2026-12-09T02:53:00.9962526Z ##[group]Runner Image
+poc	Set up job	2026-12-09T02:53:00.9963047Z Image: ubuntu-26.04
+poc	Set up job	2026-12-09T02:53:00.9963540Z Version: 20261129.15.1
+poc	Set up job	2026-12-09T02:53:00.9964431Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+poc	Set up job	2026-12-09T02:53:00.9965901Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+poc	Set up job	2026-12-09T02:53:00.9966732Z ##[endgroup]
+poc	Set up job	2026-12-09T02:53:00.9967770Z ##[group]GITHUB_TOKEN Permissions
+poc	Set up job	2026-12-09T02:53:00.9969454Z Contents: read
+poc	Set up job	2026-12-09T02:53:00.9969973Z Metadata: read
+poc	Set up job	2026-12-09T02:53:00.9970439Z Packages: read
+poc	Set up job	2026-12-09T02:53:00.9970970Z ##[endgroup]
+poc	Set up job	2026-12-09T02:53:00.9973051Z Secret source: Actions
+poc	Set up job	2026-12-09T02:53:00.9974272Z Cache mode: write
+poc	Set up job	2026-12-09T02:53:00.9974863Z Prepare workflow directory
+poc	Set up job	2026-12-09T02:53:01.0439491Z Prepare all required actions
+poc	Set up job	2026-12-09T02:53:01.0497928Z Getting action download info
+poc	Set up job	2026-12-09T02:53:01.4990429Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+poc	Set up job	2026-12-09T02:53:01.5752776Z Download action repository 'foundry-rs/foundry-toolchain@v1' (SHA:dba66c27052e63476d886f22216e119ba7e615bf)
+poc	Set up job	2026-12-09T02:53:01.8410122Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+poc	Set up job	2026-12-09T02:53:02.0498409Z Complete job name: poc
+poc	Checkout PoC repo	﻿2026-12-09T02:53:02.1208018Z ##[group]Run actions/checkout@v4
+poc	Checkout PoC repo	2026-12-09T02:53:02.1208791Z with:
+poc	Checkout PoC repo	2026-12-09T02:53:02.1209222Z   repository: solpret/morph-hm01-poc-2026-12-09
+poc	Checkout PoC repo	2026-12-09T02:53:02.1213678Z   token: ***
+poc	Checkout PoC repo	2026-12-09T02:53:02.1214050Z   ssh-strict: true
+poc	Checkout PoC repo	2026-12-09T02:53:02.1214426Z   ssh-user: git
+poc	Checkout PoC repo	2026-12-09T02:53:02.1214803Z   persist-credentials: true
+poc	Checkout PoC repo	2026-12-09T02:53:02.1215236Z   clean: true
+poc	Checkout PoC repo	2026-12-09T02:53:02.1215617Z   sparse-checkout-cone-mode: true
+poc	Checkout PoC repo	2026-12-09T02:53:02.1216101Z   fetch-depth: 1
+poc	Checkout PoC repo	2026-12-09T02:53:02.1216472Z   fetch-tags: false
+poc	Checkout PoC repo	2026-12-09T02:53:02.1216885Z   show-progress: true
+poc	Checkout PoC repo	2026-12-09T02:53:02.1217271Z   lfs: false
+poc	Checkout PoC repo	2026-12-09T02:53:02.1217625Z   submodules: false
+poc	Checkout PoC repo	2026-12-09T02:53:02.1218023Z   set-safe-directory: true
+poc	Checkout PoC repo	2026-12-09T02:53:02.1218465Z   allow-unsafe-pr-checkout: false
+poc	Checkout PoC repo	2026-12-09T02:53:02.1219075Z env:
+poc	Checkout PoC repo	2026-12-09T02:53:02.1219428Z   POC_RUN_LABEL: run2-g1
+poc	Checkout PoC repo	2026-12-09T02:53:02.1219859Z ##[endgroup]
+poc	Checkout PoC repo	2026-12-09T02:53:02.3331790Z Syncing repository: solpret/morph-hm01-poc-2026-12-09
+poc	Checkout PoC repo	2026-12-09T02:53:02.3334439Z ##[group]Getting Git version info
+poc	Checkout PoC repo	2026-12-09T02:53:02.3335694Z Working directory is '/home/runner/work/morph-hm01-poc-2026-12-09/morph-hm01-poc-2026-12-09'
+poc	Checkout PoC repo	2026-12-09T02:53:02.3337309Z [command]/usr/bin/git version
+poc	Checkout PoC repo	2026-12-09T02:53:02.3355709Z git version 2.56.1
+poc	Checkout PoC repo	2026-12-09T02:53:02.3374810Z ##[endgroup]
+poc	Checkout PoC repo	2026-12-09T02:53:02.3389860Z Temporarily overriding HOME='/home/runner/work/_temp/8920a955-bfdf-4ef6-8bee-eeffa3ffa2fb' before making global git config changes
+poc	Checkout PoC repo	2026-12-09T02:53:02.3392362Z Adding repository directory to the temporary git global config as a safe directory
+poc	Checkout PoC repo	2026-12-09T02:53:02.3394857Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/morph-hm01-poc-2026-12-09/morph-hm01-poc-2026-12-09
+poc	Checkout PoC repo	2026-12-09T02:53:02.3453128Z Deleting the contents of '/home/runner/work/morph-hm01-poc-2026-12-09/morph-hm01-poc-2026-12-09'
+poc	Checkout PoC repo	2026-12-09T02:53:02.3455889Z ##[group]Initializing the repository
+poc	Checkout PoC repo	2026-12-09T02:53:02.3460168Z [command]/usr/bin/git init /home/runner/work/morph-hm01-poc-2026-12-09/morph-hm01-poc-2026-12-09
+poc	Checkout PoC repo	2026-12-09T02:53:02.3535111Z hint: Using 'master' as the name for the initial branch. This default branch name
+poc	Checkout PoC repo	2026-12-09T02:53:02.3536309Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+poc	Checkout PoC repo	2026-12-09T02:53:02.3537433Z hint: to use in all of your new repositories, which will suppress this warning,
+poc	Checkout PoC repo	2026-12-09T02:53:02.3538211Z hint: call:
+poc	Checkout PoC repo	2026-12-09T02:53:02.3538707Z hint:
+poc	Checkout PoC repo	2026-12-09T02:53:02.3539222Z hint: 	git config --global init.defaultBranch <name>
+poc	Checkout PoC repo	2026-12-09T02:53:02.3539962Z hint:
+poc	Checkout PoC repo	2026-12-09T02:53:02.3540795Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+poc	Checkout PoC repo	2026-12-09T02:53:02.3542370Z hint: 'development'. The just-created branch can be renamed via this command:
+poc	Checkout PoC repo	2026-12-09T02:53:02.3543568Z hint:
+poc	Checkout PoC repo	2026-12-09T02:53:02.3544061Z hint: 	git branch -m <name>
+poc	Checkout PoC repo	2026-12-09T02:53:02.3544585Z hint:
+poc	Checkout PoC repo	2026-12-09T02:53:02.3545372Z hint: Disable this message with "git config set advice.defaultBranchName false"
+poc	Checkout PoC repo	2026-12-09T02:53:02.3547283Z Initialized empty Git repository in /home/runner/work/morph-hm01-poc-2026-12-09/morph-hm01-poc-2026-12-09/.git/
+poc	Checkout PoC repo	2026-12-09T02:53:02.3562287Z [command]/usr/bin/git remote add origin https://github.com/solpret/morph-hm01-poc-2026-12-09
+poc	Checkout PoC repo	2026-12-09T02:53:02.3608574Z ##[endgroup]
+poc	Checkout PoC repo	2026-12-09T02:53:02.3609775Z ##[group]Disabling automatic garbage collection
+poc	Checkout PoC repo	2026-12-09T02:53:02.3611068Z [command]/usr/bin/git config --local gc.auto 0
+poc	Checkout PoC repo	2026-12-09T02:53:02.3654558Z ##[endgroup]
+poc	Checkout PoC repo	2026-12-09T02:53:02.3655741Z ##[group]Setting up auth
+poc	Checkout PoC repo	2026-12-09T02:53:02.3656967Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+poc	Checkout PoC repo	2026-12-09T02:53:02.3707658Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+poc	Checkout PoC repo	2026-12-09T02:53:02.4105728Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+poc	Checkout PoC repo	2026-12-09T02:53:02.4142992Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+poc	Checkout PoC repo	2026-12-09T02:53:02.4386147Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+poc	Checkout PoC repo	2026-12-09T02:53:02.4417571Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+poc	Checkout PoC repo	2026-12-09T02:53:02.4655347Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+poc	Checkout PoC repo	2026-12-09T02:53:02.4701063Z ##[endgroup]
+poc	Checkout PoC repo	2026-12-09T02:53:02.4702234Z ##[group]Fetching the repository
+poc	Checkout PoC repo	2026-12-09T02:53:02.4708884Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a44f558f8a07754f4c6e8ae7953dd20740035ac7:refs/remotes/origin/main
+poc	Checkout PoC repo	2026-12-09T02:53:02.7143022Z From https://github.com/solpret/morph-hm01-poc-2026-12-09
+poc	Checkout PoC repo	2026-12-09T02:53:02.7145512Z  * [new ref]         a44f558f8a07754f4c6e8ae7953dd20740035ac7 -> origin/main
+poc	Checkout PoC repo	2026-12-09T02:53:02.7150468Z ##[endgroup]
+poc	Checkout PoC repo	2026-12-09T02:53:02.7151693Z ##[group]Determining the checkout info
+poc	Checkout PoC repo	2026-12-09T02:53:02.7152805Z ##[endgroup]
+poc	Checkout PoC repo	2026-12-09T02:53:02.7154728Z [command]/usr/bin/git sparse-checkout disable
+poc	Checkout PoC repo	2026-12-09T02:53:02.7201065Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+poc	Checkout PoC repo	2026-12-09T02:53:02.7227970Z ##[group]Checking out the ref
+poc	Checkout PoC repo	2026-12-09T02:53:02.7237898Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+poc	Checkout PoC repo	2026-12-09T02:53:02.7343156Z Switched to a new branch 'main'
+poc	Checkout PoC repo	2026-12-09T02:53:02.7348013Z branch 'main' set up to track 'origin/main'.
+poc	Checkout PoC repo	2026-12-09T02:53:02.7352502Z ##[endgroup]
+poc	Checkout PoC repo	2026-12-09T02:53:02.7391142Z [command]/usr/bin/git log -1 --format=%H
+poc	Checkout PoC repo	2026-12-09T02:53:02.7412865Z a44f558f8a07754f4c6e8ae7953dd20740035ac7
+poc	Set up Foundry	﻿2026-12-09T02:53:02.7701539Z ##[group]Run foundry-rs/foundry-toolchain@v1
+poc	Set up Foundry	2026-12-09T02:53:02.7702690Z with:
+poc	Set up Foundry	2026-12-09T02:53:02.7703440Z   version: stable
+poc	Set up Foundry	2026-12-09T02:53:02.7704235Z   network: ethereum
+poc	Set up Foundry	2026-12-09T02:53:02.7705025Z   cache: true
+poc	Set up Foundry	2026-12-09T02:53:02.7705932Z   cache-key: poc-a44f558f8a07754f4c6e8ae7953dd20740035ac7
+poc	Set up Foundry	2026-12-09T02:53:02.7707105Z   cache-restore-keys: poc-
+poc	Set up Foundry	2026-12-09T02:53:02.7707949Z env:
+poc	Set up Foundry	2026-12-09T02:53:02.7708658Z   POC_RUN_LABEL: run2-g1
+poc	Set up Foundry	2026-12-09T02:53:02.7709489Z ##[endgroup]
+poc	Set up Foundry	2026-12-09T02:53:02.8790701Z Installing Foundry (version: stable)
+poc	Set up Foundry	2026-12-09T02:53:02.8794104Z Downloading foundryup installer from foundry-rs/foundryup@a27902ef04dcb43061fabf343365cb5afc95fc48...
+poc	Set up Foundry	2026-12-09T02:53:02.9366525Z Running foundryup installer...
+poc	Set up Foundry	2026-12-09T02:53:03.2098153Z Running: foundryup 
+poc	Set up Foundry	2026-12-09T02:53:05.5882844Z Added /home/runner/.foundry/bin to PATH
+poc	Set up Foundry	2026-12-09T02:53:05.5903156Z Primary key: linux-foundry-chain-fork-poc-a44f558f8a07754f4c6e8ae7953dd20740035ac7
+poc	Set up Foundry	2026-12-09T02:53:05.5914961Z Restore keys: linux-foundry-chain-fork-poc-
+poc	Set up Foundry	2026-12-09T02:53:05.8124101Z Cache hit for: linux-foundry-chain-fork-poc-a44f558f8a07754f4c6e8ae7953dd20740035ac7
+poc	Set up Foundry	2026-12-09T02:53:06.4228940Z Received 21778 of 21778 (100.0%), 0.1 MBs/sec
+poc	Set up Foundry	2026-12-09T02:53:06.4229634Z Cache Size: ~0 MB (21778 B)
+poc	Set up Foundry	2026-12-09T02:53:06.4321814Z [command]/usr/bin/tar -xf /home/runner/work/_temp/b94bd0d5-710b-4e53-a0fc-c3cf18bfc5db/cache.tzst -P -C /home/runner/work/morph-hm01-poc-2026-12-09/morph-hm01-poc-2026-12-09 --use-compress-program unzstd
+poc	Set up Foundry	2026-12-09T02:53:06.4368876Z Cache restored successfully
+poc	Set up Foundry	2026-12-09T02:53:06.4372643Z Cache restored from key: linux-foundry-chain-fork-poc-a44f558f8a07754f4c6e8ae7953dd20740035ac7
+poc	Set up Foundry	2026-12-09T02:53:06.4373640Z Running: forge --version
+poc	Set up Foundry	2026-12-09T02:53:06.4434317Z forge Version: 1.10.1
+poc	Set up Foundry	2026-12-09T02:53:06.4434869Z Commit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378
+poc	Set up Foundry	2026-12-09T02:53:06.4435470Z Build Timestamp: 2026-11-26T19:16:30.033872644Z (1795720590)
+poc	Set up Foundry	2026-12-09T02:53:06.4436055Z Build Profile: build
+poc	Set up Foundry	2026-12-09T02:53:06.4441542Z Running: cast --version
+poc	Set up Foundry	2026-12-09T02:53:06.4538006Z cast Version: 1.10.1
+poc	Set up Foundry	2026-12-09T02:53:06.4538449Z Commit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378
+poc	Set up Foundry	2026-12-09T02:53:06.4538960Z Build Timestamp: 2026-11-26T19:16:30.033872644Z (1795720590)
+poc	Set up Foundry	2026-12-09T02:53:06.4539444Z Build Profile: build
+poc	Set up Foundry	2026-12-09T02:53:06.4547246Z Running: anvil --version
+poc	Set up Foundry	2026-12-09T02:53:06.4587078Z anvil Version: 1.10.1
+poc	Set up Foundry	2026-12-09T02:53:06.4587590Z Commit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378
+poc	Set up Foundry	2026-12-09T02:53:06.4588189Z Build Timestamp: 2026-11-26T19:16:30.033872644Z (1795720590)
+poc	Set up Foundry	2026-12-09T02:53:06.4588670Z Build Profile: build
+poc	Set up Foundry	2026-12-09T02:53:06.4591090Z Running: chisel --version
+poc	Set up Foundry	2026-12-09T02:53:06.4632644Z chisel Version: 1.10.1
+poc	Set up Foundry	2026-12-09T02:53:06.4633078Z Commit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378
+poc	Set up Foundry	2026-12-09T02:53:06.4633603Z Build Timestamp: 2026-11-26T19:16:30.033872644Z (1795720590)
+poc	Set up Foundry	2026-12-09T02:53:06.4634063Z Build Profile: build
+poc	Pick RPC + fork block (latest-32)	﻿2026-12-09T02:53:06.4790977Z ##[group]Run set -euo pipefail
+poc	Pick RPC + fork block (latest-32)	2026-12-09T02:53:06.4791351Z ^[[36;1mset -euo pipefail^[[0m
+poc	Pick RPC + fork block (latest-32)	2026-12-09T02:53:06.4791801Z ^[[36;1mpicked=""^[[0m
+poc	Pick RPC + fork block (latest-32)	2026-12-09T02:53:06.4792348Z ^[[36;1mfor url in https://ethereum.publicnode.com https://eth.llamarpc.com https://cloudflare-eth.com; do^[[0m
+poc	Pick RPC + fork block (latest-32)	2026-12-09T02:53:06.4792930Z ^[[36;1m  if cast block-number --rpc-url "$url" >/dev/null 2>&1; then picked="$url"; break; fi^[[0m
+poc	Pick RPC + fork block (latest-32)	2026-12-09T02:53:06.4793312Z ^[[36;1m  echo "RPC $url did not answer, trying next"^[[0m
+poc	Pick RPC + fork block (latest-32)	2026-12-09T02:53:06.4793580Z ^[[36;1mdone^[[0m
+poc	Pick RPC + fork block (latest-32)	2026-12-09T02:53:06.4793835Z ^[[36;1mtest -n "$picked" || { echo "FATAL: no RPC answered"; exit 1; }^[[0m
+poc	Pick RPC + fork block (latest-32)	2026-12-09T02:53:06.4794177Z ^[[36;1mlatest="$(cast block-number --rpc-url "$picked")"^[[0m
+poc	Pick RPC + fork block (latest-32)	2026-12-09T02:53:06.4794481Z ^[[36;1mecho "ETH_RPC_URL=$picked" >> "$GITHUB_ENV"^[[0m
+poc	Pick RPC + fork block (latest-32)	2026-12-09T02:53:06.4794784Z ^[[36;1mecho "FORK_BLOCK=$((latest - 32))" >> "$GITHUB_ENV"^[[0m
+poc	Pick RPC + fork block (latest-32)	2026-12-09T02:53:06.4795116Z ^[[36;1mecho "RPC=$picked latest=$latest fork_block=$((latest - 32))"^[[0m
+poc	Pick RPC + fork block (latest-32)	2026-12-09T02:53:06.4830954Z shell: /usr/bin/bash -e {0}
+poc	Pick RPC + fork block (latest-32)	2026-12-09T02:53:06.4831199Z env:
+poc	Pick RPC + fork block (latest-32)	2026-12-09T02:53:06.4831614Z   POC_RUN_LABEL: run2-g1
+poc	Pick RPC + fork block (latest-32)	2026-12-09T02:53:06.4831839Z ##[endgroup]
+poc	Pick RPC + fork block (latest-32)	2026-12-09T02:53:06.7255211Z RPC=https://ethereum.publicnode.com latest=26589768 fork_block=26589736
+poc	Install forge-std	﻿2026-12-09T02:53:06.7294630Z ##[group]Run forge install foundry-rs/forge-std --no-commit
+poc	Install forge-std	2026-12-09T02:53:06.7295010Z ^[[36;1mforge install foundry-rs/forge-std --no-commit^[[0m
+poc	Install forge-std	2026-12-09T02:53:06.7326078Z shell: /usr/bin/bash -e {0}
+poc	Install forge-std	2026-12-09T02:53:06.7326302Z env:
+poc	Install forge-std	2026-12-09T02:53:06.7326487Z   POC_RUN_LABEL: run2-g1
+poc	Install forge-std	2026-12-09T02:53:06.7326767Z   ETH_RPC_URL: https://ethereum.publicnode.com
+poc	Install forge-std	2026-12-09T02:53:06.7327030Z   FORK_BLOCK: 26589736
+poc	Install forge-std	2026-12-09T02:53:06.7327225Z ##[endgroup]
+poc	Install forge-std	2026-12-09T02:53:06.7889758Z Installing forge-std in /home/runner/work/morph-hm01-poc-2026-12-09/morph-hm01-poc-2026-12-09/lib/forge-std (url: https://github.com/foundry-rs/forge-std, tag: None)
+poc	Install forge-std	2026-12-09T02:53:06.8206004Z Cloning into '/home/runner/work/morph-hm01-poc-2026-12-09/morph-hm01-poc-2026-12-09/lib/forge-std'...
+poc	Install forge-std	2026-12-09T02:53:07.3568457Z     Installed forge-std tag=v1.17.0@f3dae6e6ee381f25eb6a246f7da9b85c91a68219
+poc	Run fork PoC	﻿2026-12-09T02:53:07.3624710Z ##[group]Run set -o pipefail
+poc	Run fork PoC	2026-12-09T02:53:07.3625001Z ^[[36;1mset -o pipefail^[[0m
+poc	Run fork PoC	2026-12-09T02:53:07.3625350Z ^[[36;1mforge test --match-contract HM01ReplayExhaustionTest -vvv 2>&1 | tee poc-run.log^[[0m
+poc	Run fork PoC	2026-12-09T02:53:07.3655025Z shell: /usr/bin/bash -e {0}
+poc	Run fork PoC	2026-12-09T02:53:07.3655249Z env:
+poc	Run fork PoC	2026-12-09T02:53:07.3655428Z   POC_RUN_LABEL: run2-g1
+poc	Run fork PoC	2026-12-09T02:53:07.3655684Z   ETH_RPC_URL: https://ethereum.publicnode.com
+poc	Run fork PoC	2026-12-09T02:53:07.3655940Z   FORK_BLOCK: 26589736
+poc	Run fork PoC	2026-12-09T02:53:07.3656135Z ##[endgroup]
+poc	Run fork PoC	2026-12-09T02:53:08.1526214Z Compiling 20 files with Solc 0.8.24
+poc	Run fork PoC	2026-12-09T02:53:08.6876324Z Solc 0.8.24 finished in 534.92ms
+poc	Run fork PoC	2026-12-09T02:53:08.6952639Z Compiler run successful with warnings:
+poc	Run fork PoC	2026-12-09T02:53:08.6953168Z Warning (2018): Function state mutability can be restricted to pure
+poc	Run fork PoC	2026-12-09T02:53:08.6953710Z    --> test/HM01ReplayExhaustion.t.sol:182:5:
+poc	Run fork PoC	2026-12-09T02:53:08.6954138Z     |
+poc	Run fork PoC	2026-12-09T02:53:08.6954405Z 182 |     function _findFreshDeposit(
+poc	Run fork PoC	2026-12-09T02:53:08.6954871Z     |     ^ (Relevant source part starts here and spans across multiple lines).
+poc	Run fork PoC	2026-12-09T02:53:08.6955294Z 
+poc	Run fork PoC	2026-12-09T02:53:12.8393439Z 
+poc	Run fork PoC	2026-12-09T02:53:12.8394195Z Ran 2 tests for test/HM01ReplayExhaustion.t.sol:HM01ReplayExhaustionTest
+poc	Run fork PoC	2026-12-09T02:53:12.8394813Z [PASS] test_depositThenExhaustion_freshMessage() (gas: 1155932)
+poc	Run fork PoC	2026-12-09T02:53:12.8395275Z Logs:
+poc	Run fork PoC	2026-12-09T02:53:12.8395560Z   forkBlock: 26589736
+poc	Run fork PoC	2026-12-09T02:53:12.8395834Z   basefeeWei: 119778391
+poc	Run fork PoC	2026-12-09T02:53:12.8396114Z   freshNonce: 27796
+poc	Run fork PoC	2026-12-09T02:53:12.8396409Z   freshDepositWei: 1000000000000000000
+poc	Run fork PoC	2026-12-09T02:53:12.8396913Z   VERDICT: CONFIRM - fresh 1 ETH deposit exhausted by 3 low-gas replays
+poc	Run fork PoC	2026-12-09T02:53:12.8397296Z 
+poc	Run fork PoC	2026-12-09T02:53:12.8397588Z [PASS] test_replayExhaustion_realMessage() (gas: 1253807)
+poc	Run fork PoC	2026-12-09T02:53:12.8398090Z Logs:
+poc	Run fork PoC	2026-12-09T02:53:12.8410089Z   forkBlock: 26589736
+poc	Run fork PoC	2026-12-09T02:53:12.8410398Z   basefeeWei: 119778391
+poc	Run fork PoC	2026-12-09T02:53:12.8410625Z   startTimes: 0
+poc	Run fork PoC	2026-12-09T02:53:12.8410866Z   messengerBalBeforeWei: 4315280531770030001285
+poc	Run fork PoC	2026-12-09T02:53:12.8411195Z   replayFeeWei: 30000000000
+poc	Run fork PoC	2026-12-09T02:53:12.8411578Z   replayGasUsed: 217883
+poc	Run fork PoC	2026-12-09T02:53:12.8411877Z   replayGasUsed: 200782
+poc	Run fork PoC	2026-12-09T02:53:12.8412163Z   replayGasUsed: 200782
+poc	Run fork PoC	2026-12-09T02:53:12.8412446Z   totalReplayGas: 619447
+poc	Run fork PoC	2026-12-09T02:53:12.8412741Z   totalFeeWei: 90000000000
+poc	Run fork PoC	2026-12-09T02:53:12.8412950Z   totalGasCostWei: 74196364969777
+poc	Run fork PoC	2026-12-09T02:53:12.8413184Z   totalAttackerCostWei: 74286364969777
+poc	Run fork PoC	2026-12-09T02:53:12.8413502Z   VERDICT: CONFIRM - 3 replays exhausted budget, 4th reverts, 3.5 ETH locked
+poc	Run fork PoC	2026-12-09T02:53:12.8413751Z 
+poc	Run fork PoC	2026-12-09T02:53:12.8413938Z Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 4.13s (6.27s CPU time)
+poc	Run fork PoC	2026-12-09T02:53:12.8414179Z 
+poc	Run fork PoC	2026-12-09T02:53:12.8414603Z Ran 1 test suite in 4.13s (4.13s CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)
+poc	Show verdict lines	﻿2026-12-09T02:53:12.8517506Z ##[group]Run grep -E "VERDICT|totalAttackerCostWei|totalReplayGas|replayFeeWei|forkBlock|basefeeWei" poc-run.log || true
+poc	Show verdict lines	2026-12-09T02:53:12.8518268Z ^[[36;1mgrep -E "VERDICT|totalAttackerCostWei|totalReplayGas|replayFeeWei|forkBlock|basefeeWei" poc-run.log || true^[[0m
+poc	Show verdict lines	2026-12-09T02:53:12.8547627Z shell: /usr/bin/bash -e {0}
+poc	Show verdict lines	2026-12-09T02:53:12.8547861Z env:
+poc	Show verdict lines	2026-12-09T02:53:12.8548046Z   POC_RUN_LABEL: run2-g1
+poc	Show verdict lines	2026-12-09T02:53:12.8548301Z   ETH_RPC_URL: https://ethereum.publicnode.com
+poc	Show verdict lines	2026-12-09T02:53:12.8548562Z   FORK_BLOCK: 26589736
+poc	Show verdict lines	2026-12-09T02:53:12.8548754Z ##[endgroup]
+poc	Show verdict lines	2026-12-09T02:53:12.8606716Z   forkBlock: 26589736
+poc	Show verdict lines	2026-12-09T02:53:12.8607077Z   basefeeWei: 119778391
+poc	Show verdict lines	2026-12-09T02:53:12.8607557Z   VERDICT: CONFIRM - fresh 1 ETH deposit exhausted by 3 low-gas replays
+poc	Show verdict lines	2026-12-09T02:53:12.8608010Z   forkBlock: 26589736
+poc	Show verdict lines	2026-12-09T02:53:12.8608285Z   basefeeWei: 119778391
+poc	Show verdict lines	2026-12-09T02:53:12.8608602Z   replayFeeWei: 30000000000
+poc	Show verdict lines	2026-12-09T02:53:12.8608842Z   totalReplayGas: 619447
+poc	Show verdict lines	2026-12-09T02:53:12.8609091Z   totalAttackerCostWei: 74286364969777
+poc	Show verdict lines	2026-12-09T02:53:12.8609416Z   VERDICT: CONFIRM - 3 replays exhausted budget, 4th reverts, 3.5 ETH locked
+poc	Upload run log	﻿2026-12-09T02:53:12.8662840Z ##[group]Run actions/upload-artifact@v4
+poc	Upload run log	2026-12-09T02:53:12.8663097Z with:
+poc	Upload run log	2026-12-09T02:53:12.8663284Z   name: hm01-poc-run2-g1
+poc	Upload run log	2026-12-09T02:53:12.8663490Z   path: poc-run.log
+poc	Upload run log	2026-12-09T02:53:12.8663682Z   retention-days: 30
+poc	Upload run log	2026-12-09T02:53:12.8663884Z   if-no-files-found: warn
+poc	Upload run log	2026-12-09T02:53:12.8664102Z   compression-level: 6
+poc	Upload run log	2026-12-09T02:53:12.8664300Z   overwrite: false
+poc	Upload run log	2026-12-09T02:53:12.8664494Z   include-hidden-files: false
+poc	Upload run log	2026-12-09T02:53:12.8664696Z env:
+poc	Upload run log	2026-12-09T02:53:12.8664874Z   POC_RUN_LABEL: run2-g1
+poc	Upload run log	2026-12-09T02:53:12.8665114Z   ETH_RPC_URL: https://ethereum.publicnode.com
+poc	Upload run log	2026-12-09T02:53:12.8665378Z   FORK_BLOCK: 26589736
+poc	Upload run log	2026-12-09T02:53:12.8665579Z ##[endgroup]
+poc	Upload run log	2026-12-09T02:53:13.0107962Z (node:2526) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+poc	Upload run log	2026-12-09T02:53:13.0108657Z (Use `node --trace-deprecation ...` to show where the warning was created)
+poc	Upload run log	2026-12-09T02:53:13.0153544Z With the provided path, there will be 1 file uploaded
+poc	Upload run log	2026-12-09T02:53:13.0171574Z Artifact name is valid!
+poc	Upload run log	2026-12-09T02:53:13.0177864Z Root directory input is valid!
+poc	Upload run log	2026-12-09T02:53:13.3758962Z Beginning upload of artifact content to blob storage
+poc	Upload run log	2026-12-09T02:53:13.3899356Z (node:2526) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+poc	Upload run log	2026-12-09T02:53:13.6744067Z Uploaded bytes 803
+poc	Upload run log	2026-12-09T02:53:13.7539653Z Finished uploading artifact content to blob storage!
+poc	Upload run log	2026-12-09T02:53:13.7540210Z SHA256 digest of uploaded artifact zip is 449776ac26a3c86f88c1727069a395d5bb4d198cdc1313e01296eea25f5b6dc1
+poc	Upload run log	2026-12-09T02:53:13.7541108Z Finalizing artifact upload
+poc	Upload run log	2026-12-09T02:53:14.1472444Z Artifact hm01-poc-run2-g1.zip successfully finalized. Artifact ID 16243271420
+poc	Upload run log	2026-12-09T02:53:14.1473291Z Artifact hm01-poc-run2-g1 has been successfully uploaded! Final size is 803 bytes. Artifact ID is 16243271420
+poc	Upload run log	2026-12-09T02:53:14.1474251Z Artifact download URL: https://github.com/solpret/morph-hm01-poc-2026-12-09/actions/runs/48216574001/artifacts/16243271420
+poc	Post Set up Foundry	﻿2026-12-09T02:53:14.1634856Z Post job cleanup.
+poc	Post Set up Foundry	2026-12-09T02:53:14.2634842Z Cache hit occurred on the primary key linux-foundry-chain-fork-poc-a44f558f8a07754f4c6e8ae7953dd20740035ac7, not saving cache.
+poc	Post Checkout PoC repo	﻿2026-12-09T02:53:14.2752212Z Post job cleanup.
+poc	Post Checkout PoC repo	2026-12-09T02:53:14.3435450Z [command]/usr/bin/git version
+poc	Post Checkout PoC repo	2026-12-09T02:53:14.3467112Z git version 2.56.1
+poc	Post Checkout PoC repo	2026-12-09T02:53:14.3499910Z Temporarily overriding HOME='/home/runner/work/_temp/1cb2daae-49f1-4400-a5ab-b9b5c9f9259e' before making global git config changes
+poc	Post Checkout PoC repo	2026-12-09T02:53:14.3500797Z Adding repository directory to the temporary git global config as a safe directory
+poc	Post Checkout PoC repo	2026-12-09T02:53:14.3506250Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/morph-hm01-poc-2026-12-09/morph-hm01-poc-2026-12-09
+poc	Post Checkout PoC repo	2026-12-09T02:53:14.3543617Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+poc	Post Checkout PoC repo	2026-12-09T02:53:14.3576153Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+poc	Post Checkout PoC repo	2026-12-09T02:53:14.3823089Z Entering 'lib/forge-std'
+poc	Post Checkout PoC repo	2026-12-09T02:53:14.3883289Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+poc	Post Checkout PoC repo	2026-12-09T02:53:14.3908026Z http.https://github.com/.extraheader
+poc	Post Checkout PoC repo	2026-12-09T02:53:14.3920186Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+poc	Post Checkout PoC repo	2026-12-09T02:53:14.3949314Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+poc	Post Checkout PoC repo	2026-12-09T02:53:14.4205938Z Entering 'lib/forge-std'
+poc	Post Checkout PoC repo	2026-12-09T02:53:14.4263600Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+poc	Post Checkout PoC repo	2026-12-09T02:53:14.4305049Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+poc	Post Checkout PoC repo	2026-12-09T02:53:14.4534601Z Entering 'lib/forge-std'
+poc	Post Checkout PoC repo	2026-12-09T02:53:14.4550046Z file:/home/runner/work/morph-hm01-poc-2026-12-09/morph-hm01-poc-2026-12-09/.git/modules/lib/forge-std/config	remote.origin.url
+poc	Post Checkout PoC repo	2026-12-09T02:53:14.4580646Z [command]/usr/bin/git config --file /home/runner/work/morph-hm01-poc-2026-12-09/morph-hm01-poc-2026-12-09/.git/modules/lib/forge-std/config --name-only --get-regexp ^includeIf\.gitdir:
+poc	Complete job	﻿2026-12-09T02:53:14.4744090Z Cleaning up orphan processes
+poc	Complete job	2026-12-09T02:53:14.5045377Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

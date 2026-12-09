@@ -1,0 +1,38 @@
+Compiling 20 files with Solc 0.8.24
+Solc 0.8.24 finished in 670.34ms
+Compiler run successful with warnings:
+Warning (2018): Function state mutability can be restricted to pure
+   --> test/HM01ReplayExhaustion.t.sol:182:5:
+    |
+182 |     function _findFreshDeposit(
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 2 tests for test/HM01ReplayExhaustion.t.sol:HM01ReplayExhaustionTest
+[PASS] test_depositThenExhaustion_freshMessage() (gas: 1155932)
+Logs:
+  forkBlock: 26589731
+  basefeeWei: 132787810
+  freshNonce: 27796
+  freshDepositWei: 1000000000000000000
+  VERDICT: CONFIRM - fresh 1 ETH deposit exhausted by 3 low-gas replays
+
+[PASS] test_replayExhaustion_realMessage() (gas: 1253807)
+Logs:
+  forkBlock: 26589731
+  basefeeWei: 132787810
+  startTimes: 0
+  messengerBalBeforeWei: 4315280531770030001285
+  replayFeeWei: 30000000000
+  replayGasUsed: 217883
+  replayGasUsed: 200782
+  replayGasUsed: 200782
+  totalReplayGas: 619447
+  totalFeeWei: 90000000000
+  totalGasCostWei: 82255010541070
+  totalAttackerCostWei: 82345010541070
+  VERDICT: CONFIRM - 3 replays exhausted budget, 4th reverts, 3.5 ETH locked
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 893.06ms (1.31s CPU time)
+
+Ran 1 test suite in 893.58ms (893.06ms CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)
