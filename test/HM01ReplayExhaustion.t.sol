@@ -52,7 +52,7 @@ interface IL1ETHGateway {
 contract HM01ReplayExhaustionTest is Test {
     address constant MESSENGER = 0xDc71366EFFA760804DCFC3EDF87fa2A6f1623304;
     address constant GATEWAY_ETH = 0x1C1Ffb5828c3A48B54E8910F1c75256a498aDE68;
-    address constant L2_MESSENGER = 0x5300000000000000000000000000000000000007;
+    address constant L2_ETH_GATEWAY = 0x5300000000000000000000000000000000000006;
 
     // ---- Real mainnet message: 3.5 ETH deposit via L1ETHGateway ----
     // tx 0x71027479818345e70050791cd74f8df389e9332f630f3644bdcd82d8c2c6bbb3
@@ -60,7 +60,7 @@ contract HM01ReplayExhaustionTest is Test {
     // _message = finalizeDepositETH(receiver, receiver, 3.5 ether, 0x), receiver
     // 0x3b5036a7b90b9a6034828d9093b2a3dc0008cab4.
     address constant MSG_FROM = GATEWAY_ETH;
-    address constant MSG_TO = L2_MESSENGER;
+    address constant MSG_TO = L2_ETH_GATEWAY;
     uint256 constant MSG_VALUE = 3.5 ether;
     uint256 constant MSG_NONCE = 27789;
     uint256 constant MSG_GAS_LIMIT = 398392;
@@ -193,7 +193,7 @@ contract HM01ReplayExhaustionTest is Test {
                 address from = address(uint160(uint256(logs[i].topics[1])));
                 address to = address(uint160(uint256(logs[i].topics[2])));
                 assertEq(from, GATEWAY_ETH, "fresh msg from != gateway");
-                assertEq(to, L2_MESSENGER, "fresh msg to != L2 messenger");
+                assertEq(to, L2_ETH_GATEWAY, "fresh msg to != L2 ETH gateway");
                 assertEq(value, amount, "fresh msg value != deposit");
                 assertEq(g, gasLimit, "fresh msg gas != deposit gas");
                 return (n, msg_);
@@ -225,7 +225,7 @@ contract HM01ReplayExhaustionTest is Test {
         bytes32 hash = keccak256(
             abi.encodeWithSignature(
                 "relayMessage(address,address,uint256,uint256,bytes)",
-                GATEWAY_ETH, L2_MESSENGER, amount, nonce, message
+                GATEWAY_ETH, L2_ETH_GATEWAY, amount, nonce, message
             )
         );
         assertGt(m.messageSendTimestamp(hash), 0, "fresh message not enqueued");
@@ -234,7 +234,7 @@ contract HM01ReplayExhaustionTest is Test {
         for (uint256 i = 1; i <= 3; i++) {
             vm.prank(attacker);
             m.replayMessage{value: feeLow}(
-                GATEWAY_ETH, L2_MESSENGER, amount, nonce, message, ATTACK_GAS_LIMIT, attacker
+                GATEWAY_ETH, L2_ETH_GATEWAY, amount, nonce, message, ATTACK_GAS_LIMIT, attacker
             );
             (uint128 t, ) = m.replayStates(hash);
             assertEq(uint256(t), i, "fresh times did not increment");
@@ -242,7 +242,7 @@ contract HM01ReplayExhaustionTest is Test {
         vm.prank(victim);
         vm.expectRevert("Exceed maximum replay times");
         m.replayMessage{value: fee}(
-            GATEWAY_ETH, L2_MESSENGER, amount, nonce, message, uint32(gasLimit), victim
+            GATEWAY_ETH, L2_ETH_GATEWAY, amount, nonce, message, uint32(gasLimit), victim
         );
         assertEq(address(MESSENGER).balance, messengerBalBefore + amount, "fresh deposit moved");
         emit log_named_uint("freshNonce", nonce);
