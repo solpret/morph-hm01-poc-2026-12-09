@@ -178,6 +178,30 @@ contract HM01ReplayExhaustionTest is Test {
         emit log_string("VERDICT: CONFIRM - 3 replays exhausted budget, 4th reverts, 3.5 ETH locked");
     }
 
+    /// @notice Find the SentMessage emitted by the fresh deposit and return its nonce + message.
+    function _findFreshDeposit(
+        Vm.Log[] memory logs,
+        uint256 amount,
+        uint256 gasLimit
+    ) internal returns (uint256 nonce, bytes memory message) {
+        for (uint256 i = 0; i < logs.length; i++) {
+            if (logs[i].topics.length == 3 && logs[i].topics[0] == SENT_MESSAGE_TOPIC) {
+                (uint256 value, uint256 n, uint256 g, bytes memory msg_) = abi.decode(
+                    logs[i].data,
+                    (uint256, uint256, uint256, bytes)
+                );
+                address from = address(uint160(uint256(logs[i].topics[1])));
+                address to = address(uint160(uint256(logs[i].topics[2])));
+                assertEq(from, GATEWAY_ETH, "fresh msg from != gateway");
+                assertEq(to, L2_MESSENGER, "fresh msg to != L2 messenger");
+                assertEq(value, amount, "fresh msg value != deposit");
+                assertEq(g, gasLimit, "fresh msg gas != deposit gas");
+                return (n, msg_);
+            }
+        }
+        revert("no SentMessage from fresh deposit");
+    }
+
     /// @notice Full user journey on the fork: fresh gateway deposit, then exhaustion.
     function test_depositThenExhaustion_freshMessage() public {
         IL1CrossDomainMessenger m = IL1CrossDomainMessenger(MESSENGER);
@@ -195,26 +219,7 @@ contract HM01ReplayExhaustionTest is Test {
         Vm.Log[] memory logs = vm.getRecordedLogs();
 
         // Decode the SentMessage emitted by the fresh deposit.
-        bytes memory message;
-        uint256 nonce;
-        bool found;
-        for (uint256 i = 0; i < logs.length; i++) {
-            if (logs[i].topics.length == 3 && logs[i].topics[0] == SENT_MESSAGE_TOPIC) {
-                address from = address(uint160(uint256(logs[i].topics[1])));
-                address to = address(uint160(uint256(logs[i].topics[2])));
-                (uint256 value, uint256 n, uint256 g, bytes memory msg_) = abi.decode(
-                    logs[i].data, (uint256, uint256, uint256, bytes)
-                );
-                assertEq(from, GATEWAY_ETH, "fresh msg from != gateway");
-                assertEq(to, L2_MESSENGER, "fresh msg to != L2 messenger");
-                assertEq(value, amount, "fresh msg value != deposit");
-                assertEq(g, gasLimit, "fresh msg gas != deposit gas");
-                nonce = n;
-                message = msg_;
-                found = true;
-            }
-        }
-        assertTrue(found, "no SentMessage from fresh deposit");
+        (uint256 nonce, bytes memory message) = _findFreshDeposit(logs, amount, gasLimit);
         assertEq(address(MESSENGER).balance, messengerBalBefore + amount, "deposit not escrowed");
 
         bytes32 hash = keccak256(
