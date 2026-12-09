@@ -50,8 +50,8 @@ interface IL1ETHGateway {
 ///      the messenger sees IS the pranked attacker/relayer EOA. Economics
 ///      (fee + gas) are measured exactly as the messenger charges them.
 contract HM01ReplayExhaustionTest is Test {
-    address constant MESSENGER = 0xdc71366effa760804dcfc3edf87fa2a6f1623304;
-    address constant GATEWAY_ETH = 0x1c1ffb5828c3a48b54e8910f1c75256a498ade68;
+    address constant MESSENGER = 0xDc71366EFFA760804DCFC3EDF87fa2A6f1623304;
+    address constant GATEWAY_ETH = 0x1C1Ffb5828c3A48B54E8910F1c75256a498aDE68;
     address constant L2_MESSENGER = 0x5300000000000000000000000000000000000007;
 
     // ---- Real mainnet message: 3.5 ETH deposit via L1ETHGateway ----
